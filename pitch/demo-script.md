@@ -1,9 +1,19 @@
 # 2-minute live demo script
 
+> Open task, still to build: the fictional-data clone the real agent team runs on stage does not exist yet. It is a safe copy of the system wired to made-up leads, with no real person's data. Build and test it before the final.
+
+## Live on stage (finalists: run the real agent, not the mock)
+The final needs a working agent on stage, not just the website. Run the real six-agent team live on the fictional-data clone: made-up leads, a safe copy, nobody real is messaged.
+What the judge watches, two minutes:
+- Minute 1: drop in a fresh fictional lead. COLD opens, RESPOND claims it, the team qualifies, and CHECKUP books a slot. Point at the claim board and the climbing counters.
+- Minute 2: send a tricky question. An agent asks the manager, you answer once, and that answer becomes a rule all six follow. Then run a small batch so the booked count ticks up live.
+Fallback if the network fails: walk through the website demo below, then play a recorded run of the real agent on the clone.
+
+## Website walk-through (the fallback, and the current 2-minute script)
 Open https://pielolvoyager-maker.github.io/ai-ops-team/ on a laptop. Test the Wi-Fi first. Keep a phone with the same link as backup.
 
 ## 0:00 to 0:15 - Hook (hero, do not scroll)
-Say: "Most businesses lose leads because nobody answers fast enough. I built a team of six AI agents that answers every lead, qualifies them, books the call and sends the reminder. This is a prototype of a system that runs every day in a real business."
+Say: "Most businesses lose leads because nobody answers fast enough. I built a team of six AI agents that answers every lead, qualifies them, books the call and sends the reminder. This is a prototype of a new agent team, validated on one real shift, not a product on sale."
 Point at the hero card: "One live shift: 537 messages, 195 leads, 118 replies, 7 calls booked."
 
 ## 0:15 to 0:35 - Set the scene
