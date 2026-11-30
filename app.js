@@ -1413,3 +1413,162 @@
 
   init();
 })();
+
+/* ---------- Self-checks: the guard demo and the night audit ---------- */
+(function () {
+  "use strict";
+  let reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduce = false; }
+  const $ = (s) => document.querySelector(s);
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function wait(ms) { return new Promise((r) => setTimeout(r, reduce ? Math.min(ms, 120) : ms)); }
+  /* Mark the @handles inside a finding so they read as leads, like the main feed does. */
+  function rich(parent, text) {
+    String(text).split(/(@[a-z0-9._]+)/gi).forEach((part) => {
+      if (!part) return;
+      if (part.charAt(0) === "@") parent.appendChild(el("b", null, part));
+      else parent.appendChild(document.createTextNode(part));
+    });
+  }
+
+  /* ---- Guard demo ---- */
+  const guardRun = $("#guardRun");
+  const guardResult = $("#guardResult");
+  const guardPill = $("#guardPill");
+  let guardBusy = false;
+  async function runGuard() {
+    if (!guardResult || guardBusy) return;
+    guardBusy = true;
+    guardRun.disabled = true;
+    guardResult.hidden = false;
+    guardResult.innerHTML = "";
+    guardPill.textContent = "Checking...";
+
+    const refused = el("div", "gr-step is-refused");
+    const rTag = el("span", "gr-tag");
+    rTag.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>';
+    rTag.appendChild(document.createTextNode("Refused before send"));
+    refused.appendChild(rTag);
+    const rReason = el("p", "gr-reason");
+    rReason.innerHTML = "Breaks the rule <b>never promise income or results</b>. The draft was stopped and never reached the lead.";
+    refused.appendChild(rReason);
+    guardResult.appendChild(refused);
+    guardPill.textContent = "Refused";
+    await wait(900);
+
+    const pass = el("div", "gr-step is-pass");
+    const pTag = el("span", "gr-tag");
+    pTag.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+    pTag.appendChild(document.createTextNode("Rewritten, then sent"));
+    pass.appendChild(pTag);
+    const pReason = el("p", "gr-reason");
+    pReason.textContent = "\"No one can promise income, it depends on your work. On the call we show real student results, so you can judge for yourself.\" This passes the guard and is sent.";
+    pass.appendChild(pReason);
+    guardResult.appendChild(pass);
+    guardPill.textContent = "Sent";
+
+    guardRun.disabled = false;
+    guardRun.textContent = "Run again";
+    guardBusy = false;
+  }
+  if (guardRun) guardRun.addEventListener("click", runGuard);
+
+  /* ---- Night audit ---- */
+  const AUDITORS = [
+    { id: "BOOKINGS", lens: "Bookings" },
+    { id: "DOWNSELLS", lens: "Downsells" },
+    { id: "SPEED", lens: "Speed" },
+    { id: "TONE", lens: "Tone" },
+    { id: "QUESTIONS", lens: "Questions" },
+    { id: "HOT LIST", lens: "Hot list" }
+  ];
+  /* Fictional day, fictional leads. The mistake types mirror what a real audit looks for. */
+  const FINDINGS = [
+    { lens: "Bookings", kind: "fix", text: "@karim.creates was ready to buy and got \"I will find you a slot\" with no time. Fix queued: send two real slots." },
+    { lens: "Downsells", kind: "fix", text: "@rania.m earns well but was offered the $49 starter before hearing the price. Fix queued: lead with the program." },
+    { lens: "Speed", kind: "fix", text: "@jad_m's reply sat 12 hours overnight. Fix queued: clear the overnight queue by 10 AM." },
+    { lens: "Tone", kind: "fix", text: "The same opener went to 3 leads word for word. Fix queued: each opener answers the lead's own message." },
+    { lens: "Questions", kind: "fix", text: "@faris.k asked about the certificate twice and got a holding line. Fix queued: answer it in the same reply." },
+    { lens: "Hot list", kind: "win", text: "Built tomorrow's verified hot list: 8 leads with money and intent, each with the next line ready." }
+  ];
+
+  const auditorsEl = $("#auditors");
+  const findingsEl = $("#auditFindings");
+  const scoreEl = $("#auditScore");
+  const auditRun = $("#auditRun");
+  const auditPill = $("#auditPill");
+  const auditUI = {};
+  let auditBusy = false;
+
+  function buildAuditors() {
+    if (!auditorsEl) return;
+    AUDITORS.forEach((a) => {
+      const d = el("div", "auditor");
+      d.setAttribute("data-s", "idle");
+      d.appendChild(el("span", "ad-dot"));
+      d.appendChild(el("span", "ad-name", a.lens));
+      auditorsEl.appendChild(d);
+      auditUI[a.lens] = d;
+    });
+  }
+  function setAuditor(lens, s) {
+    const d = auditUI[lens];
+    if (d) d.setAttribute("data-s", s);
+  }
+
+  async function runAudit() {
+    if (!auditorsEl || auditBusy) return;
+    auditBusy = true;
+    auditRun.disabled = true;
+    findingsEl.innerHTML = "";
+    scoreEl.hidden = true;
+    scoreEl.innerHTML = "";
+    AUDITORS.forEach((a) => setAuditor(a.lens, "idle"));
+    auditPill.textContent = "Re-reading the log";
+    await wait(500);
+
+    for (let i = 0; i < FINDINGS.length; i++) {
+      const f = FINDINGS[i];
+      setAuditor(f.lens, "working");
+      await wait(620);
+      const li = el("li", "af " + (f.kind === "win" ? "af-win" : "af-fix"));
+      li.appendChild(el("span", "af-lens", f.lens));
+      const p = el("p", "af-text");
+      rich(p, f.text);
+      li.appendChild(p);
+      findingsEl.appendChild(li);
+      setAuditor(f.lens, "done");
+      auditPill.textContent = (i + 1) + " of 6 lenses";
+      await wait(260);
+    }
+
+    const cells = [
+      ["6", "auditors ran"],
+      ["320", "log lines re-read"],
+      ["5", "mistakes caught"],
+      ["8", "on tomorrow's hot list"]
+    ];
+    const h = el("h4", null, "Audit complete. 5 mistakes caught, fixes queued for the next shift.");
+    scoreEl.appendChild(h);
+    const grid = el("div", "as-grid");
+    cells.forEach((c) => {
+      const d = el("div");
+      d.appendChild(el("b", null, c[0]));
+      d.appendChild(el("span", null, c[1]));
+      grid.appendChild(d);
+    });
+    scoreEl.appendChild(grid);
+    scoreEl.hidden = false;
+    auditPill.textContent = "Done";
+    auditRun.disabled = false;
+    auditRun.textContent = "Run the audit again";
+    auditBusy = false;
+  }
+  buildAuditors();
+  if (auditRun) auditRun.addEventListener("click", runAudit);
+})();

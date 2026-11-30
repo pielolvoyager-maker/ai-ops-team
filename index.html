@@ -42,6 +42,7 @@
       <a href="#demo">Demo</a>
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
+      <a href="#checks">Self-checks</a>
       <a href="#safety">Safety</a>
     </nav>
     <a class="btn btn-primary btn-sm nav-cta" href="#demo">Try the demo</a>
@@ -313,6 +314,67 @@
       <div class="results-cta">
         <button type="button" class="btn btn-primary" id="dayBtn2">Run a full day in the demo</button>
         <p class="muted-note">Fast-forwards 50 fictional leads through all six agents at once.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="checks" class="section checks-section" aria-labelledby="checks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Self-checks</p>
+        <h2 id="checks-title">Agents that check agents</h2>
+        <p class="section-sub">A single bot can go wrong in one quiet message, and nobody notices until a customer does. This team watches itself. Three layers catch a mistake before it is sent, and again after the day ends.</p>
+      </div>
+
+      <div class="safety checks-guards">
+        <article class="rule-card panel">
+          <span class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg></span>
+          <h3>Guard code refuses a wrong send</h3>
+          <p>Every draft is checked against the rules before it leaves. A line that promises income, invents a price or touches a teammate's lead is blocked. It never reaches the customer.</p>
+        </article>
+        <article class="rule-card panel">
+          <span class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>A watcher that can read but not send</h3>
+          <p>A read-only agent watches the whole inbox and drafts the next reply, so the sending agent is faster. Because it cannot send, nothing it writes can reach a lead until a sending agent and the guard both clear it.</p>
+        </article>
+        <article class="rule-card panel">
+          <span class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8"/><path d="M9 4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m21 20-2-2"/></svg></span>
+          <h3>A night audit re-reads the whole day</h3>
+          <p>After the day ends, six auditor agents re-read the full log, each on its own lens, catch the team's own mistakes and build tomorrow's verified follow-up list before the next shift starts.</p>
+        </article>
+      </div>
+
+      <div class="checks-grid">
+        <article class="panel guard-demo" aria-labelledby="guard-h">
+          <div class="panel-head">
+            <h3 id="guard-h">Guard: refused before send</h3>
+            <span class="pill" id="guardPill">Draft ready</span>
+          </div>
+          <div class="guard-body">
+            <p class="guard-intro">An agent drafted this reply to a lead who asked for a guarantee. Run the guard and watch it get stopped.</p>
+            <div class="guard-draft">
+              <span class="gd-from">RESPOND drafted</span>
+              <p>"Join today and you will make your $1,200 back within 30 days, guaranteed."</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="guardRun">Run the guard</button>
+            <div class="guard-result" id="guardResult" hidden></div>
+          </div>
+        </article>
+
+        <article class="panel audit-panel" aria-labelledby="audit-h">
+          <div class="panel-head">
+            <h3 id="audit-h">Night audit</h3>
+            <span class="pill" id="auditPill">Idle</span>
+          </div>
+          <div class="audit-body">
+            <p class="audit-intro">Six auditor agents re-read a full day's log, each on one lens. Run it on a fictional day and watch the caught mistakes appear.</p>
+            <div class="auditors" id="auditors" aria-hidden="true"></div>
+            <ol class="audit-findings" id="auditFindings" aria-live="polite"></ol>
+            <div class="audit-score" id="auditScore" hidden></div>
+            <button type="button" class="btn btn-primary btn-sm" id="auditRun">Run the night audit</button>
+            <p class="audit-foot">The same audit was run on a real shift's log. The day shown here is fictional.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
