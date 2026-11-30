@@ -21,8 +21,8 @@ They coordinate through a shared claim board, so a customer never gets two answe
 - Three endings: a booked call, the no-budget path, and an escalation where you answer as the manager.
 - Run a full simulated day: 50 leads through all six agents at once.
 
-From one live shift of the production system: 537 messages to 195 leads, 118 replied, 7 calls booked.
+From one live shift: 537 messages to 195 leads, 118 replied, 7 calls booked.
 
-Prototype. The demo company and leads are fictional. The production system runs daily in a real business.
+Prototype. The demo company and leads are fictional. The agent team was validated on one real shift, not sold as a product.
 
 Built by Bilal Houssein. Plain static site (index.html, style.css, app.js). No build step, no tracking.

@@ -540,3 +540,15 @@ img, svg { display: block; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Phone readability: bigger agent names, status tags and stat labels; taller language toggle. */
+@media (max-width: 979px) {
+  .stat-label { font-size: 10px; }
+}
+@media (max-width: 560px) {
+  .tm { font-size: 10px; }
+  .status, .rule-tag { font-size: 11px; }
+  .seg-btn { min-height: 40px; }
+  .stat { padding-left: 4px; padding-right: 4px; }
+  .stat-label { letter-spacing: 0; }
+}
