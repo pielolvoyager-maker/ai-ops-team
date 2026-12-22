@@ -25,4 +25,4 @@ From one live shift: 537 messages to 195 leads, 118 replied, 7 calls booked.
 
 Prototype. The demo company and leads are fictional. The agent team was validated on one real shift, not sold as a product.
 
-Built by Bilal Houssein. Plain static site (index.html, style.css, app.js). No build step, no tracking.
+Built by Bilal Houjairy. Plain static site (index.html, style.css, app.js). No build step, no tracking.
